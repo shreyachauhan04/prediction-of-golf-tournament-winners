@@ -1,0 +1,12 @@
+Version,Model,Accuracy,AUC-ROC,CV Score (mean),CV Score (std)
+v1,Random Forest,0.993,0.4997,,
+v1,XGBoost,0.9925,0.5818,,
+v1,Logistic Regression,0.5801,0.4592,,
+v2,Random Forest,0.993,0.4997,,
+v2,XGBoost,0.9925,0.5818,,
+v2,Logistic Regression,0.5801,0.4592,,
+v3,Random Forest,0.993,0.5909,0.6647,0.0737
+v3,XGBoost,0.9925,0.6074,0.6409,0.0508
+v3,Logistic Regression,0.6184,0.4061,0.6,0.0664
+v3,Voting Ensemble,0.993,0.4224,0.6238,0.0793
+v3,Stacking Ensemble,0.8844,0.6169,0.6657,0.0718

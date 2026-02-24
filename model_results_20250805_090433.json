@@ -1,0 +1,304 @@
+[
+    {
+        "version": "v1",
+        "description": "Basic implementation with individual models",
+        "date_run": "2024-03-20",
+        "models": {
+            "Random Forest": {
+                "accuracy": 0.993,
+                "auc_roc": 0.4997,
+                "confusion_matrix": [
+                    [
+                        2131,
+                        0
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "n_estimators": 100,
+                    "class_weight": null,
+                    "random_state": 42
+                },
+                "feature_importance": {
+                    "std_strokes_to_par": 0.206824,
+                    "std_strokes": 0.170465,
+                    "recent_avg_strokes": 0.167319,
+                    "recent_avg_to_par": 0.140524,
+                    "avg_strokes_to_par": 0.11558,
+                    "avg_strokes": 0.108849,
+                    "avg_yards": 0.053923,
+                    "avg_par": 0.036515
+                }
+            },
+            "XGBoost": {
+                "accuracy": 0.9925,
+                "auc_roc": 0.5818,
+                "confusion_matrix": [
+                    [
+                        2130,
+                        1
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "scale_pos_weight": null,
+                    "eval_metric": "logloss"
+                }
+            },
+            "Logistic Regression": {
+                "accuracy": 0.5801,
+                "auc_roc": 0.4592,
+                "confusion_matrix": [
+                    [
+                        1239,
+                        892
+                    ],
+                    [
+                        9,
+                        6
+                    ]
+                ],
+                "parameters": {
+                    "class_weight": null,
+                    "max_iter": 1000
+                }
+            }
+        },
+        "features_used": [
+            "avg_strokes",
+            "std_strokes",
+            "avg_strokes_to_par",
+            "std_strokes_to_par",
+            "avg_yards",
+            "avg_par",
+            "recent_avg_strokes",
+            "recent_avg_to_par"
+        ]
+    },
+    {
+        "version": "v2",
+        "description": "Enhanced implementation with class balancing",
+        "date_run": "2024-03-20",
+        "models": {
+            "Random Forest": {
+                "accuracy": 0.993,
+                "auc_roc": 0.4997,
+                "confusion_matrix": [
+                    [
+                        2131,
+                        0
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "n_estimators": 200,
+                    "class_weight": "balanced",
+                    "random_state": 42
+                },
+                "feature_importance": {
+                    "std_strokes_to_par": 0.128464,
+                    "avg_strokes_to_par": 0.127511,
+                    "avg_strokes": 0.107988,
+                    "std_strokes": 0.104825,
+                    "recent_consistency": 0.102679,
+                    "stroke_trend": 0.101528,
+                    "par_trend": 0.098558,
+                    "recent_avg_strokes": 0.0846,
+                    "recent_avg_to_par": 0.082432,
+                    "avg_yards": 0.039306,
+                    "avg_par": 0.022108
+                }
+            },
+            "XGBoost": {
+                "accuracy": 0.9925,
+                "auc_roc": 0.5818,
+                "confusion_matrix": [
+                    [
+                        2130,
+                        1
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "scale_pos_weight": "balanced",
+                    "eval_metric": "auc"
+                }
+            },
+            "Logistic Regression": {
+                "accuracy": 0.5801,
+                "auc_roc": 0.4592,
+                "confusion_matrix": [
+                    [
+                        1239,
+                        892
+                    ],
+                    [
+                        9,
+                        6
+                    ]
+                ],
+                "parameters": {
+                    "class_weight": "balanced",
+                    "max_iter": 1000
+                }
+            }
+        },
+        "features_used": [
+            "avg_strokes",
+            "std_strokes",
+            "avg_strokes_to_par",
+            "std_strokes_to_par",
+            "avg_yards",
+            "avg_par",
+            "recent_avg_strokes",
+            "recent_avg_to_par",
+            "stroke_trend",
+            "par_trend",
+            "recent_consistency"
+        ]
+    },
+    {
+        "version": "v3",
+        "description": "Ensemble implementation with advanced features",
+        "date_run": "2024-03-20",
+        "models": {
+            "Random Forest": {
+                "accuracy": 0.993,
+                "auc_roc": 0.5909,
+                "cv_score_mean": 0.6647,
+                "cv_score_std": 0.0737,
+                "confusion_matrix": [
+                    [
+                        2131,
+                        0
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "n_estimators": 200,
+                    "class_weight": "balanced",
+                    "random_state": 42
+                }
+            },
+            "XGBoost": {
+                "accuracy": 0.9925,
+                "auc_roc": 0.6074,
+                "cv_score_mean": 0.6409,
+                "cv_score_std": 0.0508,
+                "confusion_matrix": [
+                    [
+                        2130,
+                        1
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "scale_pos_weight": "balanced",
+                    "eval_metric": "auc"
+                }
+            },
+            "Logistic Regression": {
+                "accuracy": 0.6184,
+                "auc_roc": 0.4061,
+                "cv_score_mean": 0.6,
+                "cv_score_std": 0.0664,
+                "confusion_matrix": [
+                    [
+                        1321,
+                        810
+                    ],
+                    [
+                        9,
+                        6
+                    ]
+                ],
+                "parameters": {
+                    "class_weight": "balanced",
+                    "max_iter": 1000
+                }
+            },
+            "Voting Ensemble": {
+                "accuracy": 0.993,
+                "auc_roc": 0.4224,
+                "cv_score_mean": 0.6238,
+                "cv_score_std": 0.0793,
+                "confusion_matrix": [
+                    [
+                        2131,
+                        0
+                    ],
+                    [
+                        15,
+                        0
+                    ]
+                ],
+                "parameters": {
+                    "voting": "soft",
+                    "estimators": [
+                        "RandomForest",
+                        "XGBoost",
+                        "LogisticRegression"
+                    ]
+                }
+            },
+            "Stacking Ensemble": {
+                "accuracy": 0.8844,
+                "auc_roc": 0.6169,
+                "cv_score_mean": 0.6657,
+                "cv_score_std": 0.0718,
+                "confusion_matrix": [
+                    [
+                        1897,
+                        234
+                    ],
+                    [
+                        14,
+                        1
+                    ]
+                ],
+                "parameters": {
+                    "estimators": [
+                        "RandomForest",
+                        "XGBoost"
+                    ],
+                    "final_estimator": "LogisticRegression",
+                    "cv": 5
+                }
+            }
+        },
+        "features_used": [
+            "avg_strokes",
+            "std_strokes",
+            "avg_strokes_to_par",
+            "std_strokes_to_par",
+            "avg_yards",
+            "avg_par",
+            "recent_avg_strokes",
+            "recent_avg_to_par",
+            "stroke_trend",
+            "par_trend",
+            "recent_consistency",
+            "performance_volatility",
+            "trend_strength",
+            "improving"
+        ]
+    }
+]
